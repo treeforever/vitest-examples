@@ -3,16 +3,26 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "chromatic": "chromatic --vitest --project-token=chpt_fe2bbbd7e911710",
+    "chromatic-dev": "CHROMATIC_INDEX_URL=https://index.dev-chromatic.com chromatic --vitest --project-token=chpt_5d147050403f18f"
   },
   "author": "Vishnu Sivan",
   "license": "ISC",
   "dependencies": {
-    "@vitest/ui": "^0.34.6",
-    "vite": "^4.4.11",
-    "vitest": "^0.34.6"
+    "@vitest/ui": "^4.1.8",
+    "vite": "^6.0.0",
+    "vitest": "^4.1.8"
+  },
+  "devDependencies": {
+    "@chromatic-com/vitest": "^0.0.10",
+    "@vitest/browser": "^4.1.8",
+    "@vitest/browser-playwright": "^4.1.8",
+    "chromatic": "^17.2.0",
+    "playwright": "^1.40.0"
   }
 }
