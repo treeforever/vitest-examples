@@ -80,3 +80,56 @@ test('avatar renders with initials', () => {
 
   expect(avatar.textContent).toBe('MZ')
 })
+
+test('progress bar renders at 70%', () => {
+  const wrapper = document.createElement('div')
+  wrapper.style.cssText =
+    'width:300px;font-family:sans-serif'
+
+  const label = document.createElement('div')
+  label.style.cssText = 'display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;color:#374151'
+  const labelText = document.createElement('span')
+  labelText.textContent = 'Uploading snapshots'
+  const labelPct = document.createElement('span')
+  labelPct.textContent = '70%'
+  label.appendChild(labelText)
+  label.appendChild(labelPct)
+
+  const track = document.createElement('div')
+  track.style.cssText = 'width:100%;height:8px;background:#e5e7eb;border-radius:9999px;overflow:hidden'
+  const fill = document.createElement('div')
+  fill.style.cssText = 'width:70%;height:100%;background:#6366f1;border-radius:9999px'
+  track.appendChild(fill)
+
+  wrapper.appendChild(label)
+  wrapper.appendChild(track)
+  document.body.appendChild(wrapper)
+
+  expect(labelPct.textContent).toBe('70%')
+})
+
+test('tooltip renders above target', () => {
+  const container = document.createElement('div')
+  container.style.cssText = 'position:relative;display:inline-block;font-family:sans-serif;padding-top:40px'
+
+  const tip = document.createElement('div')
+  tip.textContent = 'Approved by Mengqi'
+  tip.style.cssText =
+    'position:absolute;top:0;left:50%;transform:translateX(-50%);background:#1e293b;color:#f8fafc;font-size:12px;padding:5px 10px;border-radius:5px;white-space:nowrap'
+
+  const arrow = document.createElement('div')
+  arrow.style.cssText =
+    'position:absolute;top:26px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #1e293b'
+
+  const trigger = document.createElement('button')
+  trigger.textContent = 'Hover me'
+  trigger.style.cssText =
+    'padding:8px 16px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;cursor:pointer'
+
+  container.appendChild(tip)
+  container.appendChild(arrow)
+  container.appendChild(trigger)
+  document.body.appendChild(container)
+
+  expect(tip.textContent).toBe('Approved by Mengqi')
+})
