@@ -9,7 +9,7 @@
     "test:ui": "vitest --ui",
     "test:run": "vitest run",
     "chromatic": "chromatic --vitest --project-token=chpt_fe2bbbd7e911710",
-    "chromatic-dev": "CHROMATIC_INDEX_URL=https://index.dev-chromatic.com chromatic --vitest --project-token=chpt_5d147050403f18f"
+    "chromatic-dev": "CHROMATIC_INDEX_URL=https://index.dev-chromatic.com chromatic --vitest --project-token=chpt_4820b46d92fe45e"
   },
   "author": "Vishnu Sivan",
   "license": "ISC",
