@@ -178,3 +178,26 @@ test('input field renders with placeholder', () => {
 
   expect(input.placeholder).toBe('you@example.com')
 })
+
+test('svg image renders via img tag', () => {
+  const wrapper = document.createElement('div')
+  wrapper.style.cssText = 'font-family:sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;background:#f8fafc;border-radius:12px;max-width:300px'
+
+  const caption = document.createElement('p')
+  caption.textContent = 'SVG rendered via <img> tag'
+  caption.style.cssText = 'margin:0;font-size:13px;color:#64748b'
+
+  const img = document.createElement('img')
+  img.src = '/vitest-badge.svg'
+  img.alt = 'Vitest snapshot badge'
+  img.width = 120
+  img.height = 120
+  img.style.cssText = 'border-radius:50%;box-shadow:0 4px 12px rgba(99,102,241,0.35)'
+
+  wrapper.appendChild(img)
+  wrapper.appendChild(caption)
+  document.body.appendChild(wrapper)
+
+  expect(img.alt).toBe('Vitest snapshot badge')
+  expect(img.src).toContain('vitest-badge.svg')
+})

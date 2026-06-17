@@ -10,7 +10,8 @@
     "test:run": "vitest run",
     "chromatic": "chromatic --vitest --project-token=chpt_fe2bbbd7e911710",
     "chromatic-dev": "CHROMATIC_INDEX_URL=https://index.dev-chromatic.com chromatic --vitest --project-token=chpt_4820b46d92fe45e",
-    "chromatic-review-app": "CHROMATIC_INDEX_URL=https://chromatic-www-pr-11370.herokuapp.com chromatic --vitest --project-token=chpt_eee4ece86d66ded"
+    "chromatic-review-app": "CHROMATIC_INDEX_URL=https://chromatic-www-pr-11418.herokuapp.com chromatic --vitest --project-token=chpt_eee4ece86d66ded",
+    "chromatic-staging": "CHROMATIC_INDEX_URL=https://staging-chromatic.com chromatic --vitest --project-token=chpt_eee4ece86d66ded"
   },
   "author": "Vishnu Sivan",
   "license": "ISC",
