@@ -133,3 +133,71 @@ test('tooltip renders above target', () => {
 
   expect(tip.textContent).toBe('Approved by Mengqi')
 })
+
+test('toggle switch renders in on state', () => {
+  const label = document.createElement('label')
+  label.style.cssText = 'display:inline-flex;align-items:center;gap:10px;font-family:sans-serif;cursor:pointer'
+
+  const track = document.createElement('div')
+  track.style.cssText =
+    'position:relative;width:44px;height:24px;background:#6366f1;border-radius:9999px'
+
+  const thumb = document.createElement('div')
+  thumb.style.cssText =
+    'position:absolute;top:3px;left:23px;width:18px;height:18px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,0.2)'
+
+  const text = document.createElement('span')
+  text.textContent = 'Notifications on'
+  text.style.cssText = 'font-size:14px;color:#374151'
+
+  track.appendChild(thumb)
+  label.appendChild(track)
+  label.appendChild(text)
+  document.body.appendChild(label)
+
+  expect(text.textContent).toBe('Notifications on')
+})
+
+test('input field renders with placeholder', () => {
+  const wrapper = document.createElement('div')
+  wrapper.style.cssText = 'font-family:sans-serif;max-width:300px'
+
+  const lbl = document.createElement('label')
+  lbl.textContent = 'Email address'
+  lbl.style.cssText = 'display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px'
+
+  const input = document.createElement('input')
+  input.type = 'email'
+  input.placeholder = 'you@example.com'
+  input.style.cssText =
+    'width:100%;padding:10px 12px;border:1.5px solid #6366f1;border-radius:6px;font-size:14px;color:#111827;outline:none;box-sizing:border-box'
+
+  wrapper.appendChild(lbl)
+  wrapper.appendChild(input)
+  document.body.appendChild(wrapper)
+
+  expect(input.placeholder).toBe('you@example.com')
+})
+
+test('svg image renders via img tag', () => {
+  const wrapper = document.createElement('div')
+  wrapper.style.cssText = 'font-family:sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;background:#f8fafc;border-radius:12px;max-width:300px'
+
+  const caption = document.createElement('p')
+  caption.textContent = 'SVG rendered via <img> tag'
+  caption.style.cssText = 'margin:0;font-size:13px;color:#64748b'
+
+  const img = document.createElement('img')
+  img.src = '/vitest-badge.svg'
+  img.alt = 'Vitest snapshot badge'
+  img.width = 120
+  img.height = 120
+  img.style.cssText = 'border-radius:50%;box-shadow:0 4px 12px rgba(99,102,241,0.35)'
+
+  wrapper.appendChild(img)
+  wrapper.appendChild(caption)
+  document.body.appendChild(wrapper)
+
+  expect(img.alt).toBe('Vitest snapshot badge')
+  expect(img.src).toContain('vitest-badge.svg')
+})
