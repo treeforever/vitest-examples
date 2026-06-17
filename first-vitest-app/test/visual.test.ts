@@ -1,6 +1,6 @@
-import { expect, test, afterEach } from 'vitest'
+import { expect, test, beforeEach } from 'vitest'
 
-afterEach(() => {
+beforeEach(() => {
   document.body.innerHTML = ''
 })
 
@@ -179,7 +179,7 @@ test('input field renders with placeholder', () => {
   expect(input.placeholder).toBe('you@example.com')
 })
 
-test('svg image renders via img tag', () => {
+test('svg image renders via img tag', async () => {
   const wrapper = document.createElement('div')
   wrapper.style.cssText = 'font-family:sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;background:#f8fafc;border-radius:12px;max-width:300px'
 
@@ -187,8 +187,10 @@ test('svg image renders via img tag', () => {
   caption.textContent = 'SVG rendered via <img> tag'
   caption.style.cssText = 'margin:0;font-size:13px;color:#64748b'
 
+  const svgBlob = await fetch('/vitest-badge.svg').then(r => r.blob())
+
   const img = document.createElement('img')
-  img.src = '/vitest-badge.svg'
+  img.src = URL.createObjectURL(svgBlob)
   img.alt = 'Vitest snapshot badge'
   img.width = 120
   img.height = 120
@@ -199,5 +201,22 @@ test('svg image renders via img tag', () => {
   document.body.appendChild(wrapper)
 
   expect(img.alt).toBe('Vitest snapshot badge')
-  expect(img.src).toContain('vitest-badge.svg')
+})
+
+test('images render from html fixture', async () => {
+  const [gifBlob, svgBlob] = await Promise.all([
+    fetch('/animated.gif').then(r => r.blob()),
+    fetch('/vitest-badge.svg').then(r => r.blob()),
+  ])
+
+  const gif = document.createElement('img')
+  gif.src = URL.createObjectURL(gifBlob)
+  gif.style.cssText = 'display:block;margin-bottom:20px'
+
+  const svg = document.createElement('img')
+  svg.src = URL.createObjectURL(svgBlob)
+  svg.style.cssText = 'display:block;margin-bottom:20px'
+
+  document.body.appendChild(gif)
+  document.body.appendChild(svg)
 })
